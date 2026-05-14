@@ -12,8 +12,7 @@ import {
   Clock,
   Package,
   Users,
-  Globe,
-  Star
+  Globe
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -33,10 +32,10 @@ const staggerContainer = {
 };
 
 const stats = [
-  { number: "25+", label: "Years Experience" },
   { number: "2000+", label: "Products Available" },
-  { number: "500+", label: "Healthcare Partners" },
   { number: "50+", label: "States Served" },
+  { number: "24/7", label: "Customer Support" },
+  { number: "Same Day", label: "Shipping Available" },
 ];
 
 const features = [
@@ -79,26 +78,7 @@ const categories = [
   }
 ];
 
-const testimonials = [
-  {
-    quote: "Sharp Medical has been our go-to supplier for surgical instruments. The quality is exceptional and delivery is always on time.",
-    author: "Dr. Sarah Mitchell",
-    role: "Chief of Surgery",
-    location: "Metropolitan Hospital, NY"
-  },
-  {
-    quote: "As a dental practice owner, I need reliable instruments. Sharp Medical delivers premium quality at competitive prices.",
-    author: "Dr. James Chen",
-    role: "Dental Surgeon",
-    location: "Chen Dental Group, CA"
-  },
-  {
-    quote: "The FDA registration and certifications give us confidence. Excellent customer service and fast shipping.",
-    author: "Lisa Rodriguez",
-    role: "Procurement Manager",
-    location: "Regional Medical Center, TX"
-  }
-];
+const testimonials: never[] = [];
 
 export default function Home() {
   return (
@@ -171,8 +151,7 @@ export default function Home() {
                 <Link href="/contact">
                   <Button 
                     size="lg" 
-                    variant="outline" 
-                    className="border-white text-white hover:bg-white hover:text-[#1a365d] px-8 py-6 text-lg"
+                    className="bg-white text-[#1a365d] hover:bg-gray-100 px-8 py-6 text-lg font-semibold"
                   >
                     Request Quote
                   </Button>
@@ -262,8 +241,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Trust Badges Bar */}
+      <section className="py-8 bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="flex flex-wrap justify-center items-center gap-8 md:gap-16"
+          >
+            <div className="flex items-center gap-2 text-gray-600">
+              <Shield className="w-6 h-6 text-[#c53030]" />
+              <span className="font-semibold">FDA Registered</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-600">
+              <Award className="w-6 h-6 text-[#c53030]" />
+              <span className="font-semibold">CE Certified</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-600">
+              <CheckCircle className="w-6 h-6 text-[#c53030]" />
+              <span className="font-semibold">ISO 9001:2015</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-600">
+              <Truck className="w-6 h-6 text-[#c53030]" />
+              <span className="font-semibold">Fast USA Shipping</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Stats Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -278,12 +286,12 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="text-center"
+                className="text-center bg-white rounded-2xl p-6 shadow-sm"
               >
-                <div className="text-4xl md:text-5xl font-bold text-[#1a365d] mb-2">
+                <div className="text-4xl md:text-5xl font-bold text-[#c53030] mb-2">
                   {stat.number}
                 </div>
-                <div className="text-gray-600">{stat.label}</div>
+                <div className="text-gray-600 font-medium">{stat.label}</div>
               </motion.div>
             ))}
           </motion.div>
@@ -291,7 +299,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -479,7 +487,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Why Choose Us - Additional Info */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
@@ -489,42 +497,47 @@ export default function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-[#1a365d] mb-4">
-              Trusted by Healthcare Professionals
+              Serving Healthcare Professionals Nationwide
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              See what medical professionals across the USA say about working with us.
+              We partner with hospitals, dental practices, surgery centers, and medical distributors 
+              across all 50 states to provide premium quality instruments.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+            {[
+              {
+                icon: "🏥",
+                title: "Hospitals & Surgery Centers",
+                description: "Bulk supply partnerships with major healthcare systems"
+              },
+              {
+                icon: "🦷",
+                title: "Dental Practices",
+                description: "Complete instrument solutions for dental professionals"
+              },
+              {
+                icon: "🚚",
+                title: "Medical Distributors",
+                description: "Wholesale pricing and OEM services available"
+              }
+            ].map((item, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-8 shadow-lg"
+                className="bg-white rounded-2xl p-8 shadow-lg text-center"
               >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-6 italic">
-                  &ldquo;{testimonial.quote}&rdquo;
+                <div className="text-5xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold text-[#1a365d] mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-gray-600">
+                  {item.description}
                 </p>
-                <div>
-                  <div className="font-semibold text-[#1a365d]">
-                    {testimonial.author}
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    {testimonial.role}
-                  </div>
-                  <div className="text-sm text-[#c53030]">
-                    {testimonial.location}
-                  </div>
-                </div>
               </motion.div>
             ))}
           </div>
