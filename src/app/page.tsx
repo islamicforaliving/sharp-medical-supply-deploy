@@ -573,8 +573,7 @@ export default function Home() {
               <Link href="/contact">
                 <Button 
                   size="lg" 
-                  variant="outline" 
-                  className="border-white text-white hover:bg-white hover:text-[#c53030] px-8 py-6 text-lg"
+                  className="bg-[#1a365d] text-white hover:bg-[#234876] px-8 py-6 text-lg font-semibold"
                 >
                   <Users className="mr-2 w-5 h-5" />
                   Speak to Sales
